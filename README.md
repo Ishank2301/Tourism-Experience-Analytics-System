@@ -4,6 +4,8 @@
 
 Classification, prediction, and recommendation system for tourism data — an end-to-end supervised learning project covering rating regression, visit-mode classification, and a hybrid recommender, deployed as an interactive Streamlit application.
 
+**[🚀 Live App →](https://tourism-analyis.streamlit.app)**
+
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange)
 ![Streamlit](https://img.shields.io/badge/streamlit-1.56-red)
@@ -248,6 +250,8 @@ Evaluated on 1,000 randomly sampled users with 2+ visits in their history. A Rec
 
 ## Streamlit Application
 
+**[🚀 Live App →](https://tourism-analyis.streamlit.app)**
+
 Six pages, all served from a single `app.py`:
 
 | Page | What it does |
@@ -322,7 +326,16 @@ All feature ordering, label encodings, and benchmark results are centralised in 
 
 ---
 
-#
+# Author
+
+**Ishank Mishra — AI/ML Developer**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=flat-square&logo=linkedin&logoColor=white)](https://linkedin.com/in/Ishank2301)
+[![GitHub](https://img.shields.io/badge/GitHub-121011?style=flat-square&logo=github&logoColor=white)](https://github.com/Ishank2301)
+[![Kaggle](https://img.shields.io/badge/Kaggle-20BEFF?style=flat-square&logo=kaggle&logoColor=white)](https://www.kaggle.com/ishank2905)
+[![Email](https://img.shields.io/badge/Email-D14836?style=flat-square&logo=gmail&logoColor=white)](mailto:ishankmishra579@gmail.com)
+
+---
 
 *If this project was useful, a ⭐ on the repository is appreciated.*
 
