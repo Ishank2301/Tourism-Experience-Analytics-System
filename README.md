@@ -1,10 +1,21 @@
-<div align="center">
-
 # Tourism Experience Analyses:
 
-Classification, prediction, and recommendation system for tourism data — an end-to-end supervised learning project covering rating regression, visit-mode classification, and a hybrid recommender, deployed as an interactive Streamlit application.
+**[Live Demo](https://ishank2301.github.io/Tourism-Experience-Analytics-System/)**
 
-**[🚀 Live App →](https://tourism-analyis.streamlit.app)**
+Explore recommendations based on shared visitors and attraction type. Run `python build_demo.py` to refresh the aggregate catalog from the local CSV. The local Streamlit app adds rating prediction and visit-mode classification.
+
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+
+For the Python 3.11 and Streamlit app, start in a clean virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
+```
+
+No environment variables are required. The Python app requires the CSVs and trusted model artifacts in `models/`. The public browser demo reads aggregate statistics only.
+
+Classification, prediction, and recommendation system for tourism data — an end-to-end supervised learning project covering rating regression, visit-mode classification, and a hybrid recommender, deployed as an interactive Streamlit application.
 
 ![Python](https://img.shields.io/badge/python-3.11-blue)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-1.9-orange)
@@ -12,9 +23,6 @@ Classification, prediction, and recommendation system for tourism data — an en
 ![Regression R²](https://img.shields.io/badge/regression%20R%C2%B2-0.7482-brightgreen)
 ![Classification F1](https://img.shields.io/badge/classification%20weighted%20F1-0.4527-yellow)
 ![Recommender Recall@5](https://img.shields.io/badge/recommender%20Recall%405-0.7310-blueviolet)
-
-
-</div>
 
 ---
 
@@ -249,8 +257,6 @@ Evaluated on 1,000 randomly sampled users with 2+ visits in their history. A Rec
 ---
 
 ## Streamlit Application
-
-**[🚀 Live App →](https://tourism-analyis.streamlit.app)**
 
 Six pages, all served from a single `app.py`:
 

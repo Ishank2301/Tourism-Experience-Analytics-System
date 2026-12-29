@@ -653,7 +653,8 @@ def load_data():
         df = pd.read_csv(MODEL_DIR / "master_df.csv", low_memory=False)
         df_item = pd.read_csv(MODEL_DIR / "df_item.csv")
         return df, df_item, True
-    except FileNotFoundError:
+    except (OSError, pd.errors.ParserError, pd.errors.EmptyDataError, UnicodeError):
+        logging.exception("Could not read attraction data")
         return None, None, False
 
 
