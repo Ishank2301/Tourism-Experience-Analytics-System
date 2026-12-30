@@ -12,7 +12,7 @@ Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt 
 
 The original Pages site is separate from the production service linked above.
 
-**[Static version](https://ishank2301.github.io/Tourism-Experience-Analytics-System/)**
+**Local offline edition**
 
 Explore recommendations based on shared visitors and attraction type. Run `python build_demo.py` to refresh the aggregate catalog from the local CSV. The local Streamlit app adds rating prediction and visit-mode classification.
 
