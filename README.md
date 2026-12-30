@@ -1,6 +1,6 @@
 # Tourism Experience Analyses:
 
-**[Live application](https://ishank-tourism.vercel.app/)** · [API and database health](https://ishank-tourism.vercel.app/api/health)
+**[Live Demo](https://ishank-tourism.vercel.app/)** · [API and database health](https://ishank-tourism.vercel.app/api/health)
 
 The API ranks attractions through SQL joins on aggregate visitor overlap. The database contains no visitor identifiers. Run python hosted/index_catalog.py from the project root to regenerate visits.db before deployment. Source files for the Streamlit rating and visit classifiers are separate. The immutable SQLite database is included with the service. No credentials are required.
 
