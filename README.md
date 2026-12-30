@@ -1,6 +1,18 @@
 # Tourism Experience Analyses:
 
-**[Live Demo](https://ishank2301.github.io/Tourism-Experience-Analytics-System/)**
+**[Live application](https://ishank-tourism.vercel.app/)** · [API and database health](https://ishank-tourism.vercel.app/api/health)
+
+The API ranks attractions through SQL joins on aggregate visitor overlap. The database contains no visitor identifiers. Run python hosted/index_catalog.py from the project root to regenerate visits.db before deployment. Source files for the Streamlit rating and visit classifiers are separate. The immutable SQLite database is included with the service. No credentials are required.
+
+## Full-stack setup
+
+Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
+
+## Earlier static edition and development notes
+
+The original Pages site is separate from the production service linked above.
+
+**[Static version](https://ishank2301.github.io/Tourism-Experience-Analytics-System/)**
 
 Explore recommendations based on shared visitors and attraction type. Run `python build_demo.py` to refresh the aggregate catalog from the local CSV. The local Streamlit app adds rating prediction and visit-mode classification.
 
