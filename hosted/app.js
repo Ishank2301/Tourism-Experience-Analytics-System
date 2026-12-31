@@ -38,13 +38,19 @@ async function render() {
     const place = value('place')
     const mode = byId('mode').selectedIndex
     const r = await fetch('/api/recommend?' + new URLSearchParams({place, mode}))
+    if (r.status === 404) {
+      byId('place').replaceChildren()
+      results.replaceChildren()
+      note('This attraction is no longer listed. Submit again to refresh.')
+      return
+    }
     if (!r.ok) throw Error()
     const {profile, matches} = await r.json()
     results.replaceChildren()
     row('Attraction',place)
     row('Type',profile[0])
     row('Mean rating',profile[1].toFixed(2)+' / 5')
-    row('Recorded visits',profile[2].toLocaleString())
+    row('Distinct visitors',profile[2].toLocaleString())
     row('Most frequent visit mode',profile[3])
     note(matches.length ? 'Other stops · ' + byId('mode').options[mode].text : 'No matches above the shared visitor threshold.')
     for (const [name,score] of matches) row(name,mode === 2 ? score.toFixed(2)+' / 5' : score.toFixed(3))
