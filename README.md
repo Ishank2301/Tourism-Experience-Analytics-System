@@ -2,21 +2,30 @@
 
 **[Live Demo](https://ishank-tourism.vercel.app/)** · [API and database health](https://ishank-tourism.vercel.app/api/health)
 
-The API ranks attractions through SQL joins on aggregate visitor overlap. The database contains no visitor identifiers. Run python hosted/index_catalog.py from the project root to regenerate visits.db before deployment. Source files for the Streamlit rating and visit classifiers are separate. The immutable SQLite database is included with the service. No credentials are required.
+The API ranks attractions through SQL joins on aggregate visitor overlap. The database contains no visitor identifiers. Run `python hosted/index_catalog.py` from the project root to build `hosted/visits.db` from `demo/data.js` before deployment. Source files for the Streamlit rating and visit classifiers are separate. Include that generated database in the release. No credentials are required.
 
 ## Full-stack setup
 
 Use Python 3.12. From `hosted/`, run `python -m pip install -r requirements.txt uvicorn`, then `python -m uvicorn main:app --no-access-log`. Deploy only the prepared `hosted/` directory. The FastAPI client and API use the same origin. Keep credentials outside Git.
 
+## Next-stage engineering plan
+
+[Engineering roadmap](ROADMAP.md) · Planned work and release criteria
+
+1. **Hardening.** Test overlap thresholds, duplicate attraction names and empty recommendation sets.
+2. **Infrastructure and CI/CD.** Build and validate a fresh aggregate SQLite artifact before promoting the API.
+3. **Observability and benchmarks.** Compare three ranking modes using coverage, recommendation quality and response time.
+4. **Feature expansion.** Add evidence for each recommendation and evaluate opt-in itinerary feedback.
+
 ## Earlier static edition and development notes
 
-The original Pages site is separate from the production service linked above.
+The Pages address redirects to the hosted service. Run the offline edition locally using the instructions below.
 
 **Local offline edition**
 
 Explore recommendations based on shared visitors and attraction type. Run `python build_demo.py` to refresh the aggregate catalog from the local CSV. The local Streamlit app adds rating prediction and visit-mode classification.
 
-Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads. Publish the contents of `demo/` on GitHub Pages.
+Run the browser demo from the repository root with `python -m http.server 8080 --directory demo` and open [localhost:8080](http://localhost:8080). It uses HTML, CSS and JavaScript without a build step, server credentials or uploads.
 
 For the Python 3.11 and Streamlit app, start in a clean virtual environment.
 
@@ -25,7 +34,7 @@ python -m pip install -r requirements.txt
 python -m streamlit run app.py
 ```
 
-No environment variables are required. The Python app requires the CSVs and trusted model artifacts in `models/`. The public browser demo reads aggregate statistics only.
+No environment variables are required. The Python app requires the CSVs and trusted model artifacts in `models/`. The hosted API reads aggregate statistics only.
 
 Classification, prediction, and recommendation system for tourism data — an end-to-end supervised learning project covering rating regression, visit-mode classification, and a hybrid recommender, deployed as an interactive Streamlit application.
 
