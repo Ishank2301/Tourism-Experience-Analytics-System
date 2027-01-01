@@ -8,11 +8,13 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 1 · Immediate hardening and technical debt
 
-- [ ] Guard against distinct places sharing a display name in `build_demo.py`. Keep stable place identifiers internally and add tests for missing ratings, duplicate visits and inconsistent categories.
-- [ ] Test the ten-visitor and ten-shared-visitor cutoffs at nine, ten and eleven. Ensure `hosted/index_catalog.py` rejects orphan destinations and self-links before publishing `visits.db`.
-- [ ] Exercise each `mode` in `hosted/main.py`. Show an explicit empty state in `hosted/app.js` when a valid attraction has no qualifying neighbors. Distinguish unknown places from backend failures.
+- [x] Guard against distinct places sharing a display name in `build_demo.py`. Keep stable place identifiers internally and add tests for missing ratings, duplicate visits and inconsistent categories.
+- [x] Test the ten-visitor and ten-shared-visitor cutoffs at nine, ten and eleven. Ensure `hosted/index_catalog.py` rejects orphan destinations and self-links before publishing `visits.db`.
+- [x] Exercise each `mode` in `hosted/main.py`. Show an explicit empty state in `hosted/app.js` when a valid attraction has no qualifying neighbors. Distinguish unknown places from backend failures.
 
 **Acceptance** For every current attraction and all three modes, return at most five distinct neighbors with deterministic ties. An unknown title produces 404 and an out-of-range mode produces 422.
+
+**Phase 1 verification** — Validated attraction links, recommendation thresholds and empty results. 2 tests, catalog build and live API checks.
 
 ## Phase 2 · Production infrastructure and CI/CD
 
