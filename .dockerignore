@@ -1,0 +1,10 @@
+**
+!hosted/main.py
+!hosted/index_catalog.py
+!hosted/index.html
+!hosted/style.css
+!hosted/requirements.txt
+!hosted/app.js
+!hosted/vercel.json
+!demo/data.js
+!package_api.py
