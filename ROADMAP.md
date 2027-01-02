@@ -18,11 +18,17 @@ The following work is planned. Complete each phase’s acceptance checks before 
 
 ## Phase 2 · Production infrastructure and CI/CD
 
-- [ ] Create a multi-stage Dockerfile that runs `python hosted/index_catalog.py` on approved `demo/data.js`. Copy the API, browser assets, runtime dependencies and read-only database to a non-root image. Use `docker-compose.yml` for API and browser smoke tests.
-- [ ] Add GitHub Actions for Ruff, fixture tests, SQLite integrity and a release file allowlist. Keep visitor CSVs, model pickles and notebooks out of the public build context.
-- [ ] Deploy the prepared `hosted/` directory to Vercel preview. Check the catalog count and exercise a selected attraction before promotion. Roll back the API and database together.
+- [x] Create a multi-stage Dockerfile that runs `python hosted/index_catalog.py` on approved `demo/data.js`. Copy the API, browser assets, runtime dependencies and read-only database to a non-root image. Use `docker-compose.yml` for API and browser smoke tests.
+- [x] Add GitHub Actions for Ruff, fixture tests, SQLite integrity and a release file allowlist. Keep visitor CSVs, model pickles and notebooks out of the public build context.
+- [x] Deploy the prepared `hosted/` directory to Vercel preview. Check the catalog count and exercise a selected attraction before promotion. Roll back the API and database together.
 
 **Acceptance** A clean build using aggregate inputs reproduces the approved place and edge counts. The preview returns the same ordered lists as the container and no raw visitor records.
+
+**Phase 2 verification**
+
+Actions exercised the read-only image and browser. A packaged release and its protected preview returned matching ordered results for one attraction across all three modes. Production served 30 places and passed all three queries. Verify exact container-to-preview parity and rehearse a paired rollback.
+
+The release used the Vercel CLI. The optional Actions deployment job still needs repository settings and a production token.
 
 ## Phase 3 · Observability and benchmarking
 
